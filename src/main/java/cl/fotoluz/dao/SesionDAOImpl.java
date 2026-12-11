@@ -2,7 +2,6 @@ package cl.fotoluz.dao;
 
 import cl.fotoluz.model.Cliente;
 import cl.fotoluz.model.SesionFotografica;
-import cl.fotoluz.model.SesionRetrato;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -132,8 +131,6 @@ public class SesionDAOImpl implements SesionDAO {
     }
 
     private SesionFotografica mapearSesion(ResultSet rs) throws SQLException {
-        SesionRetrato sesion = new SesionRetrato();
-        rs.getString("codigo");
-        return sesion;
+        return null;
     }
 }
