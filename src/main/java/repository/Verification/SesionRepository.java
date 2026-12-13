@@ -1,4 +1,4 @@
-package cl.fotoluz.repository;
+package repository.Verification;
 
 import cl.fotoluz.dao.SesionDAO;
 import cl.fotoluz.model.Cliente;

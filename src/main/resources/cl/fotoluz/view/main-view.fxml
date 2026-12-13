@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.MainController"
+            prefWidth="920" prefHeight="540">
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="14" right="14" bottom="8" left="14"/>
+            </padding>
+            <Label text="Estudio FotoLuz - Gestión de Sesiones" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por código, tipo o cliente..." HBox.hgrow="ALWAYS"
+                           onKeyReleased="#onBuscar"/>
+                <Button text="Nueva Sesión" onAction="#onAbrirRegistro"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="110"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="110"/>
+                <TableColumn fx:id="colCliente" text="Cliente" prefWidth="200"/>
+                <TableColumn fx:id="colFecha" text="Fecha" prefWidth="120"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="130"/>
+                <TableColumn fx:id="colEdicion" text="Edición (h)" prefWidth="100"/>
+                <TableColumn fx:id="colPrecio" text="Precio" prefWidth="120"/>
+            </columns>
+            <BorderPane.margin>
+                <Insets top="4" right="14" bottom="4" left="14"/>
+            </BorderPane.margin>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="6">
+            <padding>
+                <Insets top="8" right="14" bottom="14" left="14"/>
+            </padding>
+            <HBox spacing="10">
+                <Button text="Avanzar Estado" onAction="#onAvanzarEstado"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+                <Button text="Refrescar" onAction="#onRefrescar"/>
+            </HBox>
+            <Label fx:id="lblMensaje" text="Listo."/>
+        </VBox>
+    </bottom>
+</BorderPane>
